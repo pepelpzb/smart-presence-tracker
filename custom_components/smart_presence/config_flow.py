@@ -85,9 +85,6 @@ class SmartPresenceConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return SmartPresenceOptionsFlow(config_entry)
 
 class SmartPresenceOptionsFlow(config_entries.OptionsFlow):
-    def __init__(self, config_entry):
-        self.config_entry = config_entry
-
     async def async_step_init(self, user_input=None):
         is_global = self.config_entry.data.get(CONF_ENTRY_TYPE) == ENTRY_TYPE_GLOBAL
 
@@ -97,3 +94,4 @@ class SmartPresenceOptionsFlow(config_entries.OptionsFlow):
         current = {**self.config_entry.data, **self.config_entry.options}
         schema = _global_schema(current) if is_global else _person_schema(current, include_name=False)
         return self.async_show_form(step_id="init", data_schema=schema)
+
