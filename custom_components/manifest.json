@@ -4,7 +4,8 @@
   "codeowners": ["@pepelpzb"],
   "config_flow": true,
   "dependencies": ["device_tracker", "sensor"],
-  "documentation": "https://github.com",
+  "documentation": "https://github.com/pepelpzb/smart-presence-tracker",
+  "integration_type": "device",
   "iot_class": "calculated",
   "version": "1.0.0"
 }
