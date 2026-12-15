@@ -5,9 +5,11 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.restore_state import RestoreEntity
 from .const import DOMAIN
 
+
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities):
     coordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
     async_add_entities([SmartPresenceTracker(coordinator, entry)])
+
 
 class SmartPresenceTracker(TrackerEntity, RestoreEntity):
     def __init__(self, coordinator, entry):
@@ -45,7 +47,7 @@ class SmartPresenceTracker(TrackerEntity, RestoreEntity):
         return SourceType.GPS
 
     @property
-    def location_name(self) -> str | None:
+    def state(self) -> str | None:
         return self.coordinator.state
 
     @property
@@ -59,10 +61,6 @@ class SmartPresenceTracker(TrackerEntity, RestoreEntity):
     @property
     def location_accuracy(self) -> int:
         return self.coordinator.accuracy
-
-    @property
-    def battery_level(self) -> int | None:
-        return self.coordinator.battery_level
 
     @property
     def extra_state_attributes(self):

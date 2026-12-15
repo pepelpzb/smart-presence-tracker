@@ -21,14 +21,24 @@ from .const import (
 def _global_schema(defaults: dict | None = None) -> vol.Schema:
     defaults = defaults or {}
     return vol.Schema({
-        vol.Optional(CONF_HOME_ADDRESS, default=defaults.get(CONF_HOME_ADDRESS, "")): selector.TextSelector(),
-        vol.Optional(CONF_HOME_SSIDS, default=defaults.get(CONF_HOME_SSIDS, [])): selector.TextSelector(
+        vol.Optional(
+            CONF_HOME_ADDRESS,
+            description={"suggested_value": defaults.get(CONF_HOME_ADDRESS, "")},
+        ): selector.TextSelector(),
+        vol.Optional(
+            CONF_HOME_SSIDS,
+            description={"suggested_value": defaults.get(CONF_HOME_SSIDS, [])},
+        ): selector.TextSelector(
             selector.TextSelectorConfig(multiple=True)
         ),
-        vol.Optional(CONF_GRACE_PERIOD, default=defaults.get(CONF_GRACE_PERIOD, DEFAULT_GRACE_PERIOD)): selector.NumberSelector(
+        vol.Optional(
+            CONF_GRACE_PERIOD,
+            default=defaults.get(CONF_GRACE_PERIOD, DEFAULT_GRACE_PERIOD),
+        ): selector.NumberSelector(
             selector.NumberSelectorConfig(min=0, max=600, step=5, unit_of_measurement="s", mode="box")
         ),
     })
+
 
 def _person_schema(defaults: dict | None = None, include_name: bool = True) -> vol.Schema:
     defaults = defaults or {}
@@ -52,8 +62,6 @@ def _person_schema(defaults: dict | None = None, include_name: bool = True) -> v
     return vol.Schema(fields)
 
 class SmartPresenceConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    VERSION = 1
-
     def _has_global_entry(self) -> bool:
         return any(
             entry.data.get(CONF_ENTRY_TYPE) == ENTRY_TYPE_GLOBAL
@@ -94,4 +102,5 @@ class SmartPresenceOptionsFlow(config_entries.OptionsFlow):
         current = {**self.config_entry.data, **self.config_entry.options}
         schema = _global_schema(current) if is_global else _person_schema(current, include_name=False)
         return self.async_show_form(step_id="init", data_schema=schema)
+
 
