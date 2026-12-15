@@ -1,0 +1,10 @@
+{
+  "domain": "smart_presence",
+  "name": "Smart Presence Tracker",
+  "codeowners": ["@pepelpzb"],
+  "config_flow": true,
+  "dependencies": ["device_tracker", "sensor"],
+  "documentation": "https://github.com",
+  "iot_class": "calculated",
+  "version": "1.0.0"
+}

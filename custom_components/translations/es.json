@@ -1,0 +1,80 @@
+{
+  "config": {
+    "step": {
+      "global": {
+        "title": "Ajustes Globales de Smart Presence",
+        "description": "Estos parámetros se aplicarán a todos los usuarios que configures.",
+        "data": {
+          "home_address": "Dirección de casa (se mostrará cuando estés en casa)",
+          "home_ssids": "Redes Wi-Fi de casa (escribe cada SSID y pulsa Enter)",
+          "grace_period": "Retardo de salida (segundos antes de marcar fuera de casa)"
+        }
+      },
+      "person": {
+        "title": "Añadir Usuario a Smart Presence",
+        "description": "Selecciona los sensores de seguimiento para esta persona.",
+        "data": {
+          "name": "Nombre de la persona",
+          "gps_tracker": "Tracker GPS (App Móvil)",
+          "ibeacon_tracker": "Tracker iBeacon (Integración iBeacon)",
+          "wifi_sensor": "Sensor de conexión Wi-Fi (App Móvil)",
+          "battery_sensor": "Sensor de batería (App Móvil)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Editar Configuración",
+        "data": {
+          "home_address": "Dirección de casa",
+          "home_ssids": "Redes Wi-Fi de casa",
+          "grace_period": "Retardo de salida (segundos)",
+          "gps_tracker": "Tracker GPS (App Móvil)",
+          "ibeacon_tracker": "Tracker iBeacon (Integración iBeacon)",
+          "wifi_sensor": "Sensor de conexión Wi-Fi (App Móvil)",
+          "battery_sensor": "Sensor de batería (App Móvil)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "speed": {
+        "name": "Velocidad"
+      },
+      "distance_home": {
+        "name": "Distancia a casa"
+      },
+      "eta_home": {
+        "name": "Tiempo estimado a casa"
+      },
+      "street": {
+        "name": "Calle"
+      },
+      "battery": {
+        "name": "Batería"
+      },
+      "direction": {
+        "name": "Dirección",
+        "state": {
+          "at_home": "En casa",
+          "arriving": "Acercándose",
+          "leaving": "Alejándose",
+          "stationary": "Sin desplazamiento"
+        }
+      },
+      "activity": {
+        "name": "Actividad",
+        "state": {
+          "stationary": "Parado",
+          "walking": "Caminando",
+          "running": "Corriendo",
+          "cycling": "En bicicleta",
+          "driving": "Conduciendo"
+        }
+      }
+    }
+  }
+}

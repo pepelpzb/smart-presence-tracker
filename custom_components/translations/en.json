@@ -1,0 +1,80 @@
+{
+  "config": {
+    "step": {
+      "global": {
+        "title": "Smart Presence Global Settings",
+        "description": "These settings will apply to all configured users.",
+        "data": {
+          "home_address": "Home street address (shown when at home)",
+          "home_ssids": "Home Wi-Fi Networks (type each SSID and press Enter)",
+          "grace_period": "Departure delay (seconds before marking away)"
+        }
+      },
+      "person": {
+        "title": "Add Person to Smart Presence",
+        "description": "Select the tracking sensors for this person.",
+        "data": {
+          "name": "Person's Name",
+          "gps_tracker": "GPS Tracker (Mobile App)",
+          "ibeacon_tracker": "iBeacon Tracker (iBeacon Integration)",
+          "wifi_sensor": "Wi-Fi Connection Sensor (Mobile App)",
+          "battery_sensor": "Battery Sensor (Mobile App)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Edit Configuration",
+        "data": {
+          "home_address": "Home street address",
+          "home_ssids": "Home Wi-Fi Networks",
+          "grace_period": "Departure delay (seconds)",
+          "gps_tracker": "GPS Tracker (Mobile App)",
+          "ibeacon_tracker": "iBeacon Tracker (iBeacon Integration)",
+          "wifi_sensor": "Wi-Fi Connection Sensor (Mobile App)",
+          "battery_sensor": "Battery Sensor (Mobile App)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "speed": {
+        "name": "Speed"
+      },
+      "distance_home": {
+        "name": "Distance to home"
+      },
+      "eta_home": {
+        "name": "Estimated arrival time"
+      },
+      "street": {
+        "name": "Street"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "direction": {
+        "name": "Direction",
+        "state": {
+          "at_home": "At home",
+          "arriving": "Arriving",
+          "leaving": "Leaving",
+          "stationary": "Stationary"
+        }
+      },
+      "activity": {
+        "name": "Activity",
+        "state": {
+          "stationary": "Stationary",
+          "walking": "Walking",
+          "running": "Running",
+          "cycling": "Cycling",
+          "driving": "Driving"
+        }
+      }
+    }
+  }
+}
