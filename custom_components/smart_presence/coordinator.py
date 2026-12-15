@@ -304,21 +304,27 @@ class SmartPresenceCoordinator:
         else:
             self.eta_minutes = None
 
-        # 6. Calle / Zona conocida
+        # 6. Calle / Zona conocida (Prioridad: Zona HA -> App Móvil Google/Apple -> Nominatim)
         known_zone = self._resolve_zone_name(self.state)
         if known_zone:
             self.street_address = known_zone
         else:
-            gps_street = (
-                gps_state.attributes.get("street")
-                or gps_state.attributes.get("thoroughfare")
-                or gps_state.attributes.get("address")
-                or gps_state.attributes.get("friendly_address")
-            )
-            if gps_street:
-                self.street_address = str(gps_street)
+            # Intentar primero extraer dirección nativa del teléfono (incluye portal en Google/Apple)
+            thoroughfare = gps_state.attributes.get("thoroughfare") or gps_state.attributes.get("street")
+            sub_thoroughfare = gps_state.attributes.get("sub_thoroughfare") or gps_state.attributes.get("street_number")
+            locality = gps_state.attributes.get("locality") or gps_state.attributes.get("city")
+            geocoded_loc = gps_state.attributes.get("geocoded_location") or gps_state.attributes.get("address")
+
+            if thoroughfare:
+                street_num = f"{thoroughfare} {sub_thoroughfare}".strip() if sub_thoroughfare else thoroughfare
+                self.street_address = f"{street_num}, {locality}".strip(", ") if locality else street_num
+            elif geocoded_loc and isinstance(geocoded_loc, str) and len(geocoded_loc) > 3:
+                # Limpiar código postal y país si viene en formato largo
+                parts = [p.strip() for p in geocoded_loc.split(",") if p.strip()]
+                self.street_address = ", ".join(parts[:2]) if len(parts) >= 2 else geocoded_loc
             else:
                 self._schedule_reverse_geocode(new_lat, new_lon)
+
 
         self._last_gps_pos = (new_lat, new_lon)
         self._last_gps_time = now
@@ -338,18 +344,49 @@ class SmartPresenceCoordinator:
         self._geocoding_in_progress = True
         try:
             session = async_get_clientsession(self.hass)
-            url = f"https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat={lat}&lon={lon}&zoom=18&addressdetails=1&accept-language=es"
+            # zoom=18 + addressdetails=1 + namedetails=1 para máxima precisión de portal/edificio
+            url = (
+                f"https://nominatim.openstreetmap.org/reverse?format=jsonv2"
+                f"&lat={lat}&lon={lon}&zoom=18&addressdetails=1&accept-language=es"
+            )
             headers = {"User-Agent": "HomeAssistant-SmartPresence/1.4"}
             async with asyncio.timeout(10):
                 resp = await session.get(url, headers=headers)
                 if resp.status == 200:
                     data = await resp.json()
                     addr = data.get("address", {})
-                    road = addr.get("road") or addr.get("pedestrian") or addr.get("suburb") or ""
+
+                    road = (
+                        addr.get("road")
+                        or addr.get("pedestrian")
+                        or addr.get("footway")
+                        or addr.get("residential")
+                        or addr.get("suburb")
+                        or ""
+                    )
                     number = addr.get("house_number", "")
-                    city = addr.get("city") or addr.get("town") or addr.get("village") or ""
-                    street_part = f"{road} {number}".strip()
+                    poi = (
+                        addr.get("amenity")
+                        or addr.get("building")
+                        or addr.get("shop")
+                        or addr.get("tourism")
+                        or ""
+                    )
+                    city = addr.get("city") or addr.get("town") or addr.get("village") or addr.get("municipality") or ""
+
+                    if road and number:
+                        street_part = f"{road} {number}"
+                    elif road and poi:
+                        street_part = f"{road} ({poi})"
+                    elif road:
+                        street_part = road
+                    elif poi:
+                        street_part = poi
+                    else:
+                        street_part = ""
+
                     full_street = f"{street_part}, {city}".strip(", ") if street_part else data.get("display_name", "")
+
                     if full_street and self.state != STATE_HOME:
                         self.street_address = full_street[:250]
                         self._last_geocoded_pos = (lat, lon)
@@ -358,6 +395,7 @@ class SmartPresenceCoordinator:
             pass
         finally:
             self._geocoding_in_progress = False
+
 
     @staticmethod
     def _classify_activity(speed_kmh: float) -> str:
