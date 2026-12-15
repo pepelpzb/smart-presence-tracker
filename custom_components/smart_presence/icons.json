@@ -1,0 +1,49 @@
+{
+  "entity": {
+    "device_tracker": {
+      "smart_presence": {
+        "default": "mdi:account-search",
+        "state": {
+          "home": "mdi:home-account",
+          "not_home": "mdi:map-marker-radius"
+        }
+      }
+    },
+    "sensor": {
+      "speed": {
+        "default": "mdi:speedometer"
+      },
+      "distance_home": {
+        "default": "mdi:home-map-marker"
+      },
+      "eta_home": {
+        "default": "mdi:home-clock"
+      },
+      "street": {
+        "default": "mdi:road-variant"
+      },
+      "battery": {
+        "default": "mdi:battery"
+      },
+      "direction": {
+        "default": "mdi:compass",
+        "state": {
+          "at_home": "mdi:home-account",
+          "arriving": "mdi:home-import-outline",
+          "leaving": "mdi:home-export-outline",
+          "stationary": "mdi:map-marker-pause"
+        }
+      },
+      "activity": {
+        "default": "mdi:human-male",
+        "state": {
+          "stationary": "mdi:human-male",
+          "walking": "mdi:walk",
+          "running": "mdi:run",
+          "cycling": "mdi:bike",
+          "driving": "mdi:car"
+        }
+      }
+    }
+  }
+}

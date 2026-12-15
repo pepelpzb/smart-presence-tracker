@@ -90,7 +90,7 @@ class SmartPresenceConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     @staticmethod
     @callback
     def async_get_options_flow(config_entry):
-        return SmartPresenceOptionsFlow(config_entry)
+        return SmartPresenceOptionsFlow()
 
 class SmartPresenceOptionsFlow(config_entries.OptionsFlow):
     async def async_step_init(self, user_input=None):
