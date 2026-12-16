@@ -7,5 +7,5 @@
   "documentation": "https://github.com/pepelpzb/smart-presence-tracker",
   "integration_type": "device",
   "iot_class": "calculated",
-  "version": "1.1.1"
+  "version": "1.2.0"
 }
